@@ -1,85 +1,495 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rafiul Islam — Creative Developer | Portfolio 3D 06 Kinetic Cube (Demo)</title>
-<meta name="description" content="Demo portfolio 06: Kinetic Cube. Interactive websites with motion, 3D, and personality — without slowing your phone down.">
-<meta property="og:title" content="Rafiul Islam — Creative Developer"><meta property="og:description" content="Interactive websites with motion, 3D, and personality — without slowing your phone down."><meta property="og:type" content="website">
-<style>:root{--bg:#12071f;--panel:rgba(42,18,72,.72);--ink:#fdf4ff;--muted:#d8b4fe;--accent:#e879f9;--accent2:#818cf8;--font:Inter,system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);overflow-x:hidden}
-a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
-header{position:fixed;inset:0 0 auto;z-index:20;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.logo{font-weight:900;letter-spacing:.02em}.logo b{color:var(--accent)}
-.links{display:flex;gap:20px;font-size:15px;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#08110a;font-weight:800;border:0;box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 38%,transparent)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);box-shadow:none}
-.hero{min-height:100svh;display:grid;align-items:center;padding:118px 0 72px;position:relative;isolation:isolate}
-#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.95}.hero:after{content:'';position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--bg));z-index:-1}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border-radius:999px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);color:var(--muted);font-size:14px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
-h1{font-size:clamp(44px,8vw,96px);line-height:.95;margin:22px 0 16px;letter-spacing:-.04em;max-width:900px}h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(18px,2.4vw,24px);line-height:1.55;color:var(--muted);max-width:720px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px;max-width:760px}.stat,.card{background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:22px;padding:20px;backdrop-filter:blur(14px)}
-.stat strong{font-size:30px;display:block}.stat span,.card p{color:var(--muted);line-height:1.6}
-section{padding:84px 0}h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.03em;margin:0 0 14px}.sub{color:var(--muted);font-size:18px;line-height:1.65;max-width:760px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.card{transform-style:preserve-3d;transition:transform .35s ease,border-color .35s}.card:hover{transform:perspective(900px) rotateX(4deg) rotateY(-5deg) translateY(-6px);border-color:var(--accent)}
-.thumb{height:170px;border-radius:16px;margin-bottom:18px;background:radial-gradient(circle at 25% 20%,var(--accent),transparent 34%),radial-gradient(circle at 80% 30%,var(--accent2),transparent 38%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 55%,#111),color-mix(in srgb,var(--accent2) 55%,#111));position:relative;overflow:hidden}
-.thumb:after{content:attr(data-n);position:absolute;right:16px;bottom:8px;font-size:64px;font-weight:900;color:rgba(255,255,255,.35)}
-.tag{display:inline-block;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:13px;font-weight:700}
-.process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}.step{padding:20px;border-radius:20px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}.step b{color:var(--accent);font-size:28px}
-.faq details{background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:16px;padding:18px 20px;margin-top:12px}.faq summary{cursor:pointer;font-weight:800;min-height:28px}.faq p{color:var(--muted);line-height:1.65}
-.cta{text-align:center;padding:56px 24px;border-radius:30px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,var(--panel)),color-mix(in srgb,var(--accent2) 24%,var(--panel)));border:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-footer{padding:34px 0 96px;color:var(--muted);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-.stickybar{display:none}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
-@media(max-width:820px){.links{display:none}.grid,.process{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.stat span{font-size:12px}section{padding:60px 0}.stickybar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:30}.stickybar a{min-height:52px;display:grid;place-items:center;border-radius:16px;font-weight:900;background:var(--accent);color:#08110a}.stickybar a:last-child{background:var(--panel);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);backdrop-filter:blur(14px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-</style></head>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAFIUL ISLAM (DEMO) — CREATIVE DEVELOPER, KHULNA</title>
+<meta name="description" content="DEMO brutalist Swiss-poster portfolio for a fictional creative developer in Khulna, Bangladesh.">
+<style>
+:root{--black:#0a0a0a;--white:#fff;--red:#e10600;--grey:#f2f2f2}
+*{box-sizing:border-box;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.45;color:var(--black);background:var(--white);overflow-x:hidden;padding-bottom:64px;text-transform:uppercase}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:4px solid var(--red);outline-offset:-4px}
+a{color:inherit}
+.wrap{width:min(1280px,100%);margin-inline:auto;border-left:3px solid var(--black);border-right:3px solid var(--black)}
+.demo-bar{background:var(--black);color:#fff;font-weight:700;letter-spacing:.14em;font-size:13px;padding:10px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.demo-bar .r{color:var(--red)}
+/* Top index bar */
+.topbar{display:grid;grid-template-columns:1fr 1fr;border-bottom:3px solid var(--black);font-weight:700;font-size:14px;letter-spacing:.06em}
+.topbar div{padding:14px 16px;min-height:52px;display:flex;align-items:center}
+.topbar div+div{border-left:3px solid var(--black)}
+.topbar .clock{font-variant-numeric:tabular-nums}
+nav.index-nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid var(--black)}
+nav.index-nav a{min-height:52px;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.08em;text-decoration:none;font-size:14px;padding:8px 4px;text-align:center}
+nav.index-nav a+a{border-left:3px solid var(--black)}
+nav.index-nav a:hover,nav.index-nav a:active{background:var(--black);color:#fff}
+/* Hero */
+.hero{border-bottom:3px solid var(--black);padding:26px 16px 0}
+.hero-meta{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14px;letter-spacing:.1em;flex-wrap:wrap}
+.hero-meta .r{color:var(--red)}
+h1{margin:10px 0 0;font-size:clamp(58px,17.5vw,238px);line-height:.86;letter-spacing:-.035em;font-weight:900;overflow-wrap:break-word}
+h1 .outline{color:#fff;-webkit-text-stroke:3px var(--black)}
+h1 .red{color:var(--red)}
+.role-row{display:grid;border-top:3px solid var(--black);margin:22px -16px 0}
+.role-row div{padding:16px;font-weight:800;letter-spacing:.05em;font-size:17px}
+.role-row div+div{border-top:3px solid var(--black)}
+.role-row .big{font-size:clamp(22px,6vw,40px);line-height:1.05;font-weight:900}
+.role-row .r{background:var(--red);color:#fff}
+/* 3D stage */
+.stage{position:relative;border-bottom:3px solid var(--black);background:
+  linear-gradient(var(--grey) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grey) 1px,transparent 1px);
+  background-size:44px 44px;background-color:#fff;height:clamp(340px,58vw,560px);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage-tag{position:absolute;left:0;top:0;background:var(--black);color:#fff;font-weight:800;letter-spacing:.1em;font-size:13px;padding:10px 14px;z-index:2}
+.stage-tag2{position:absolute;right:0;bottom:0;background:var(--red);color:#fff;font-weight:800;letter-spacing:.1em;font-size:13px;padding:10px 14px;z-index:2}
+.stage-num{position:absolute;right:14px;top:6px;font-size:clamp(64px,14vw,150px);font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px var(--black);z-index:1;pointer-events:none}
+/* Marquee */
+.marquee{background:var(--red);color:#fff;border-bottom:3px solid var(--black);overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-block;padding:12px 0;font-weight:900;font-size:clamp(20px,5vw,34px);letter-spacing:.04em;animation:slide 16s linear infinite;will-change:transform}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Sections */
+section{border-bottom:3px solid var(--black)}
+.sec-head{display:grid;grid-template-columns:84px 1fr;border-bottom:3px solid var(--black)}
+.sec-head .no{background:var(--black);color:#fff;font-size:40px;font-weight:900;display:grid;place-items:center;padding:14px 0}
+.sec-head h2{margin:0;padding:16px;font-size:clamp(30px,8vw,64px);line-height:.95;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center}
+.manifesto p{margin:0;padding:20px 16px;font-size:clamp(21px,5.6vw,38px);line-height:1.18;font-weight:800;letter-spacing:-.01em}
+.manifesto p+p{border-top:3px solid var(--black)}
+.manifesto .r{color:var(--red)}
+.manifesto .inv{background:var(--black);color:#fff}
+.manifesto .inv .r{color:var(--red)}
+/* Project index table */
+.proj-head,.proj-row{display:grid;grid-template-columns:48px 1fr 64px;align-items:stretch}
+.proj-head{background:var(--black);color:#fff;font-weight:800;letter-spacing:.1em;font-size:13px}
+.proj-head span{padding:12px 10px}
+.proj-head span+span{border-left:3px solid #fff}
+.proj-head .type{display:none}
+.proj-row{width:100%;background:#fff;border:0;border-top:3px solid var(--black);font:inherit;text-transform:uppercase;text-align:left;cursor:pointer;padding:0;color:var(--black)}
+.proj-row span{padding:16px 10px;display:flex;align-items:center;min-height:64px}
+.proj-row span+span{border-left:3px solid var(--black)}
+.proj-row .no{font-weight:900;font-size:20px;justify-content:center}
+.proj-row .title{font-weight:900;font-size:clamp(18px,5vw,32px);line-height:1.05;letter-spacing:-.01em;overflow-wrap:anywhere}
+.proj-row .type{display:none;font-weight:700;letter-spacing:.06em;font-size:14px}
+.proj-row .year{font-weight:900;font-size:18px;justify-content:center;font-variant-numeric:tabular-nums}
+.proj-row:hover,.proj-row:focus-visible,.proj-row.active{background:var(--black);color:#fff}
+.proj-row:hover span+span,.proj-row.active span+span{border-left-color:#fff}
+.proj-row.active .no{background:var(--red);color:#fff}
+.proj-detail{background:var(--red);color:#fff;padding:22px 16px;border-top:3px solid var(--black)}
+.proj-detail h3{margin:0 0 8px;font-size:clamp(24px,6.5vw,44px);line-height:1;font-weight:900}
+.proj-detail p{margin:0;font-size:17px;font-weight:600;max-width:72ch;text-transform:none}
+.proj-detail .meta{margin-top:14px;font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+/* Capabilities grid */
+.cap-grid{display:grid}
+.cap{padding:20px 16px;border-top:3px solid var(--black)}
+.cap:first-child{border-top:0}
+.cap .n{font-size:56px;font-weight:900;line-height:1;color:var(--red)}
+.cap h3{margin:10px 0 8px;font-size:26px;font-weight:900;line-height:1.05}
+.cap p{margin:0;font-weight:600;text-transform:none;font-size:16.5px}
+.cap ul{margin:14px 0 0;padding:0;list-style:none;font-weight:800;letter-spacing:.05em;font-size:14px}
+.cap li{padding:9px 0;border-top:2px solid var(--black)}
+/* Stats */
+.stats{display:grid;grid-template-columns:1fr 1fr}
+.stat{padding:20px 16px}
+.stat:nth-child(odd){border-right:3px solid var(--black)}
+.stat:nth-child(n+3){border-top:3px solid var(--black)}
+.stat b{display:block;font-size:clamp(52px,14vw,120px);line-height:.95;font-weight:900;letter-spacing:-.03em}
+.stat b .r{color:var(--red)}
+.stat span{font-weight:800;letter-spacing:.08em;font-size:13.5px}
+/* Rules / process */
+.rule{display:grid;grid-template-columns:64px 1fr;border-top:3px solid var(--black)}
+.rule:first-of-type{border-top:0}
+.rule .n{background:var(--red);color:#fff;font-weight:900;font-size:26px;display:grid;place-items:center;padding:16px 0}
+.rule div{padding:16px}
+.rule h3{margin:0 0 4px;font-size:20px;font-weight:900}
+.rule p{margin:0;text-transform:none;font-weight:600}
+/* Contact */
+.contact{padding:26px 16px 30px;background:var(--black);color:#fff}
+.contact .k{color:var(--red);font-weight:900;letter-spacing:.14em;font-size:14px}
+.contact h2{margin:8px 0 16px;font-size:clamp(46px,13.5vw,150px);line-height:.9;font-weight:900;letter-spacing:-.03em}
+.contact h2 .r{color:var(--red)}
+.contact p{text-transform:none;font-size:17px;font-weight:600;max-width:60ch;margin:0 0 22px;color:#e8e8e8}
+.cta-row{display:grid;gap:0;border:3px solid #fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:14px 18px;font-weight:900;letter-spacing:.07em;font-size:16px;text-decoration:none;text-align:center;background:#fff;color:var(--black)}
+.btn+.btn{border-top:3px solid #fff}
+.btn.red{background:var(--red);color:#fff}
+.btn:hover{background:var(--black);color:#fff}
+.btn.red:hover{background:#fff;color:var(--red)}
+/* Footer index */
+footer .foot-grid{display:grid;grid-template-columns:1fr 1fr;font-weight:800;font-size:14px;letter-spacing:.05em}
+footer .foot-grid div,footer .foot-grid a{padding:16px;min-height:56px;display:flex;align-items:center;text-decoration:none}
+footer .foot-grid>*:nth-child(even){border-left:3px solid var(--black)}
+footer .foot-grid>*:nth-child(n+3){border-top:3px solid var(--black)}
+footer a:hover{background:var(--black);color:#fff}
+.disclaimer{border-top:3px solid var(--black);padding:16px;font-size:13.5px;font-weight:700;letter-spacing:.04em;text-transform:none}
+/* Sticky mobile CTA */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--black);padding-bottom:env(safe-area-inset-bottom);background:#fff}
+.sticky-cta a{min-height:60px;display:flex;align-items:center;justify-content:center;font-weight:900;letter-spacing:.08em;text-decoration:none;font-size:15px}
+.sticky-cta a+a{border-left:3px solid var(--black);background:var(--red);color:#fff}
+.sticky-cta a:active{background:var(--black);color:#fff}
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .sticky-cta{display:none}
+  .topbar{grid-template-columns:2fr 1fr 1fr 1fr}
+  .topbar .hide-m{display:flex}
+  .hero{padding:40px 28px 0}
+  .role-row{grid-template-columns:1.4fr 1fr 1fr;margin-inline:-28px}
+  .role-row div{padding:22px 28px}
+  .role-row div+div{border-top:0;border-left:3px solid var(--black)}
+  .sec-head{grid-template-columns:130px 1fr}
+  .sec-head .no{font-size:64px}
+  .sec-head h2{padding:22px 28px}
+  .manifesto p{padding:28px}
+  .proj-head,.proj-row{grid-template-columns:110px 1fr 260px 130px}
+  .proj-head .type{display:block}
+  .proj-row .type{display:flex}
+  .proj-head span,.proj-row span{padding-inline:20px}
+  .proj-detail{padding:30px 28px}
+  .cap-grid{grid-template-columns:1fr 1fr}
+  .cap{border-top:0;padding:28px}
+  .cap:nth-child(even){border-left:3px solid var(--black)}
+  .cap:nth-child(n+3){border-top:3px solid var(--black)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .stat{padding:28px}
+  .stat:nth-child(n+3){border-top:0}
+  .stat+.stat{border-left:3px solid var(--black)}
+  .stat:nth-child(odd){border-right:0}
+  .rule{grid-template-columns:110px 1fr}
+  .rule div{padding:22px 28px}
+  .contact{padding:44px 28px 50px}
+  .cta-row{grid-template-columns:1fr 1fr 1fr;max-width:900px}
+  .btn+.btn{border-top:0;border-left:3px solid #fff}
+  footer .foot-grid{grid-template-columns:repeat(4,1fr)}
+  footer .foot-grid>*+*{border-left:3px solid var(--black)}
+  footer .foot-grid>*:nth-child(n+3){border-top:0}
+}
+@media(max-width:759px){.topbar .hide-m{display:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .marquee-track{transform:none}
+}
+</style>
+</head>
 <body>
-<header><div class="wrap"><nav><a class="logo" href="#top">Rafiul<b>.</b> <small>#06</small></a><div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a></div><a class="btn" href="#contact">WhatsApp</a></nav></div></header>
-<main id="top">
-<section class="hero"><canvas id="scene" data-scene="cube" aria-hidden="true"></canvas><div class="wrap">
-<span class="eyebrow"><span class="dot"></span> Available for new projects · Khulna, Bangladesh · Demo #06 Kinetic Cube</span>
-<h1>Rafiul Islam<br><span class="grad">Creative Developer</span></h1>
-<p class="lead">Interactive websites with motion, 3D, and personality — without slowing your phone down.</p>
-<div class="actions"><a class="btn" href="#contact">Start on WhatsApp</a><a class="btn ghost" href="#work">View selected work</a></div>
-<div class="stats"><div class="stat"><strong>3+</strong><span>Demo case studies</span></div><div class="stat"><strong>48h</strong><span>Demo reply target</span></div><div class="stat"><strong>100%</strong><span>Mobile-first design</span></div></div>
-</div></section>
-<section id="work"><div class="wrap"><h2 class="reveal">Selected work</h2><p class="sub reveal">Problem → work → outcome. All names, numbers and outcomes on this page are demo placeholders — replace with real, permitted client proof before launch.</p><div class="grid"><article class="card reveal"><div class="thumb" data-n="01"></div><span class="tag">Demo case study</span><h3>Shoe Product Spinner</h3><p>Drag-to-rotate product view.<br><strong>Demo outcome: buyers inspect before order</strong></p></article><article class="card reveal"><div class="thumb" data-n="02"></div><span class="tag">Demo case study</span><h3>Festival Landing</h3><p>Kinetic type campaign page.<br><strong>Demo outcome: memorable launch</strong></p></article><article class="card reveal"><div class="thumb" data-n="03"></div><span class="tag">Demo case study</span><h3>Portfolio Playground</h3><p>Mini games inside a portfolio.<br><strong>Demo outcome: visitors stay longer</strong></p></article></div></div></section>
-<section id="services"><div class="wrap"><h2 class="reveal">Services</h2><p class="sub reveal">Clear offers so visitors know exactly what they can book.</p><div class="grid"><article class="card reveal"><span class="tag">Service 1</span><h3>Interactive Websites</h3><p>Demo service description. Replace with the client's real offer, process, timeline, and starting price if they want it public.</p></article><article class="card reveal"><span class="tag">Service 2</span><h3>Motion Design</h3><p>Demo service description. Replace with the client's real offer, process, timeline, and starting price if they want it public.</p></article><article class="card reveal"><span class="tag">Service 3</span><h3>3D Product Pages</h3><p>Demo service description. Replace with the client's real offer, process, timeline, and starting price if they want it public.</p></article></div></div></section>
-<section id="process"><div class="wrap"><h2 class="reveal">Simple process</h2><div class="process">
-<div class="step reveal"><b>01</b><h3>Listen</h3><p>Goal, audience and deadline on WhatsApp.</p></div>
-<div class="step reveal"><b>02</b><h3>Preview</h3><p>Phone-first design preview for approval.</p></div>
-<div class="step reveal"><b>03</b><h3>Build</h3><p>Content, pages, forms and tracking.</p></div>
-<div class="step reveal"><b>04</b><h3>Launch</h3><p>Test every button, then publish and hand over.</p></div></div></div></section>
-<section id="faq"><div class="wrap faq"><h2 class="reveal">Questions</h2>
-<details class="reveal"><summary>How do I start?</summary><p>Tap WhatsApp and send your goal, deadline and any reference you like. Demo note: replace the placeholder contact with the client's real number.</p></details>
-<details class="reveal"><summary>Can I edit it myself later?</summary><p>Yes — the premium version can include an admin panel for text, photos, projects, prices and FAQ.</p></details>
-<details class="reveal"><summary>Is this a real person?</summary><p>No. This is demo portfolio #06 (Kinetic Cube) with fictional demo details, created to choose a design direction.</p></details>
-</div></section>
-<section id="contact"><div class="wrap"><div class="cta reveal"><h2>Let's build yours</h2><p class="sub" style="margin:auto">One tap to WhatsApp, or send the form details: name, service, budget range and deadline.</p><div class="actions" style="justify-content:center"><a class="btn" href="#contact" aria-label="WhatsApp placeholder">WhatsApp (add real number)</a><a class="btn ghost" href="#work">See work again</a></div></div></div></section>
-</main>
-<footer><div class="wrap">© Demo Portfolio #06 — Kinetic Cube · Rafiul Islam · Khulna, Bangladesh · Fictional demo details, replace before client launch.</div></footer>
-<div class="stickybar"><a href="#contact">WhatsApp</a><a href="#work">View Work</a></div>
+<div class="wrap">
+  <div class="demo-bar"><span>DEMO — FICTIONAL PERSON &amp; WORK</span><span class="r">SERIAL 06 / REDESIGN</span></div>
+
+  <div class="topbar">
+    <div>RAFIUL ISLAM — PORTFOLIO</div>
+    <div class="hide-m">KHULNA, BANGLADESH</div>
+    <div class="hide-m">EST. 2019 (DEMO)</div>
+    <div class="clock" id="clock">KHULNA --:--:--</div>
+  </div>
+  <nav class="index-nav" aria-label="Index">
+    <a href="#work">01 Work</a>
+    <a href="#manifesto">02 Text</a>
+    <a href="#capabilities">03 Skills</a>
+    <a href="#contact">04 Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-meta"><span>CREATIVE DEVELOPER</span><span class="r">NO DECORATION.</span><span>FOLIO © <span id="year">2026</span></span></div>
+    <h1>RAFIUL<br><span class="outline">ISLAM</span><span class="red">.</span></h1>
+    <div class="role-row">
+      <div class="big">I BUILD WEBSITES LIKE POSTERS: READ IN 3 SECONDS, REMEMBERED FOR YEARS.</div>
+      <div>BASED IN KHULNA.<br>WORKING WORLDWIDE.<br>DEMO DETAILS.</div>
+      <div class="r">AVAILABLE FOR<br>NEW PROJECTS →<br><a href="#contact" style="color:#fff">START HERE</a></div>
+    </div>
+  </header>
+
+  <!-- 3D STAGE -->
+  <div class="stage" role="img" aria-label="Animated 3D scene: rotating black, white and red brutalist blocks with hard shadows (demo)">
+    <span class="stage-tag">FIG. 01 — CONCRETE / RED / BLACK</span>
+    <span class="stage-num" aria-hidden="true">06</span>
+    <canvas id="blocks3d"></canvas>
+    <span class="stage-tag2">REAL-TIME 3D — NO IMAGES</span>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <span class="marquee-track">WEB DESIGN ✕ DEVELOPMENT ✕ E-COMMERCE ✕ BRAND SYSTEMS ✕ MOTION ✕ KHULNA → WORLD ✕ WEB DESIGN ✕ DEVELOPMENT ✕ E-COMMERCE ✕ BRAND SYSTEMS ✕ MOTION ✕ KHULNA → WORLD ✕&nbsp;</span>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section id="manifesto" class="manifesto">
+    <div class="sec-head"><span class="no">02</span><h2>MANIFESTO</h2></div>
+    <p>01. A WEBSITE IS A <span class="r">POSTER</span> THAT ANSWERS BACK. IF IT CANNOT BE READ AT ARM'S LENGTH, IT IS NOT FINISHED.</p>
+    <p class="inv">02. GRID FIRST. TYPE SECOND. COLOUR LAST. <span class="r">DECORATION NEVER.</span> EVERY LINE ON THE PAGE MUST EARN ITS PLACE.</p>
+    <p>03. FAST ON A CHEAP PHONE IN KHULNA = FAST EVERYWHERE. PERFORMANCE IS NOT A FEATURE. IT IS THE <span class="r">DESIGN</span>.</p>
+  </section>
+
+  <!-- PROJECT INDEX -->
+  <section id="work">
+    <div class="sec-head"><span class="no">01</span><h2>INDEX OF WORK</h2></div>
+    <div class="proj-head" aria-hidden="true"><span>NO.</span><span>PROJECT</span><span class="type">TYPE</span><span>YEAR</span></div>
+    <div id="projList"></div>
+    <div class="proj-detail" id="projDetail" aria-live="polite">
+      <h3 id="pdTitle">—</h3>
+      <p id="pdBody">—</p>
+      <div class="meta" id="pdMeta">—</div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
+    <div class="sec-head"><span class="no">03</span><h2>CAPABILITIES</h2></div>
+    <div class="cap-grid">
+      <article class="cap">
+        <div class="n">A</div><h3>WEBSITES THAT SELL</h3>
+        <p>Business sites and landing pages built like posters — one message, one action, zero confusion on any phone.</p>
+        <ul><li>Business websites</li><li>Landing pages</li><li>Portfolio sites</li></ul>
+      </article>
+      <article class="cap">
+        <div class="n">B</div><h3>E-COMMERCE, STRIPPED DOWN</h3>
+        <p>Shops with big product type, honest prices and a checkout a first-time buyer can finish without help.</p>
+        <ul><li>Online shops</li><li>Product pages</li><li>Order via WhatsApp</li></ul>
+      </article>
+      <article class="cap">
+        <div class="n">C</div><h3>INTERFACE &amp; DASHBOARDS</h3>
+        <p>Admin panels and tools where the grid does the explaining. Dense data, still readable at a glance.</p>
+        <ul><li>Admin panels</li><li>Booking systems</li><li>Data tables</li></ul>
+      </article>
+      <article class="cap">
+        <div class="n">D</div><h3>MOTION WITH A REASON</h3>
+        <p>Animation only where it directs the eye or proves the product. If it moves for no reason, it is deleted.</p>
+        <ul><li>Scroll motion</li><li>3D product scenes</li><li>Micro-interactions</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section aria-label="Numbers (demo)">
+    <div class="stats">
+      <div class="stat"><b>40<span class="r">+</span></b><span>Projects shipped (demo)</span></div>
+      <div class="stat"><b>07</b><span>Years of practice (demo)</span></div>
+      <div class="stat"><b>12</b><span>Repeat clients (demo)</span></div>
+      <div class="stat"><b>3<span class="r">s</span></b><span>To understand any page</span></div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section>
+    <div class="sec-head"><span class="no">04</span><h2>HOW I WORK</h2></div>
+    <div class="rule"><span class="n">1</span><div><h3>ONE PAGE, ONE JOB</h3><p>Every page gets a single job before design starts. If a section does not serve that job, it is cut — however pretty it is.</p></div></div>
+    <div class="rule"><span class="n">2</span><div><h3>PHONE FIRST, ALWAYS</h3><p>Designed at 360px before desktop is even opened. Most of your customers will only ever see the phone version.</p></div></div>
+    <div class="rule"><span class="n">3</span><div><h3>YOU OWN EVERYTHING</h3><p>Domain, hosting, code and content stay in your name. No lock-in, no hostage files, no monthly mystery fees.</p></div></div>
+    <div class="rule"><span class="n">4</span><div><h3>FIXED PRICE, IN WRITING</h3><p>Scope and price agreed before work begins. Changes are priced openly, never smuggled into the final bill.</p></div></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <span class="k">04 — CONTACT / DEMO</span>
+    <h2>LET'S<br>BUILD<span class="r">.</span></h2>
+    <p>Tell me what you sell and who must buy it. I reply with a fixed price and a start date — no 40-slide decks. All contact details below are placeholders for this demo.</p>
+    <div class="cta-row">
+      <a class="btn red" href="https://wa.me/8801000000000?text=Hello%20Rafiul%2C%20I%20have%20a%20project%20(demo%20placeholder)" target="_blank" rel="noopener">WHATSAPP (PLACEHOLDER) →</a>
+      <a class="btn" href="mailto:hello@example.com">HELLO@EXAMPLE.COM</a>
+      <a class="btn" href="#work">SEE THE INDEX ↑</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div>© <span id="year2">2026</span> RAFIUL ISLAM (DEMO)</div>
+      <a href="#work">01 — WORK</a>
+      <a href="#manifesto">02 — MANIFESTO</a>
+      <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP ↑</a>
+    </div>
+    <p class="disclaimer">DEMO DISCLAIMER: Rafiul Islam, the projects, numbers and contact details on this page are fictional sample content for design demonstration only. Replace every detail with real information before publishing.</p>
+  </footer>
+</div>
+
+<div class="sticky-cta">
+  <a href="#work">INDEX OF WORK</a>
+  <a href="https://wa.me/8801000000000?text=Hello%20Rafiul%2C%20I%20have%20a%20project%20(demo%20placeholder)" target="_blank" rel="noopener">WHATSAPP →</a>
+</div>
+
 <script>
-const c=document.getElementById('scene'),x=c.getContext('2d');let W,H,t=0,mx=.5,my=.5;const scene=c.dataset.scene;
-const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-const accent2=getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim();
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let pts=Array.from({length:130},()=>({a:Math.random()*Math.PI*2,r:60+Math.random()*340,z:Math.random(),s:.4+Math.random()*1.8}));
-function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}size();addEventListener('resize',size);
-addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
-function draw(){t+=reduced?0:.008;x.clearRect(0,0,W,H);const cx=W*(.68+(mx-.5)*.05),cy=H*(.46+(my-.5)*.05),d=devicePixelRatio;
- // glowing core
- let g=x.createRadialGradient(cx,cy,0,cx,cy,340*d);g.addColorStop(0,accent+'55');g.addColorStop(.55,accent2+'22');g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(cx,cy,340*d,0,7);x.fill();
- // orbit rings
- for(let i=0;i<4;i++){x.save();x.translate(cx,cy);x.rotate(t*(i%2?-.35:.45)+i*.7);x.scale(1,.34+i*.08);x.strokeStyle=(i%2?accent2:accent)+'88';x.lineWidth=1.4*d;x.beginPath();x.arc(0,0,(120+i*62)*d,0,7);x.stroke();x.restore()}
- // projected points by scene
- pts.forEach((p,i)=>{let px,py,sc=1;
-  if(scene==='tunnel'){p.z-=.0035;if(p.z<.02)p.z=1;let k=1/(p.z+.08);px=cx+Math.cos(p.a)*p.r*k*.32*d;py=cy+Math.sin(p.a)*p.r*k*.22*d;sc=k*.55}
-  else if(scene==='ring'){let a=p.a+t*1.4;px=cx+Math.cos(a)*300*d;py=cy+Math.sin(a)*105*d;sc=1.4+Math.sin(a)}
-  else if(scene==='cube'){let a=p.a+t;px=cx+Math.cos(a)*p.r*.8*d;py=cy+Math.sin(a*2)*p.r*.34*d;sc=1.2}
-  else{let a=p.a+t*(.5+p.s*.25);px=cx+Math.cos(a)*p.r*d;py=cy+Math.sin(a)*p.r*.42*d;sc=.7+p.s}
-  x.globalAlpha=.35+.65*Math.abs(Math.sin(t*2+i));x.fillStyle=i%3?accent:accent2;x.beginPath();x.arc(px,py,Math.max(1,p.s*sc*d),0,7);x.fill();x.globalAlpha=1});
- if(!reduced)requestAnimationFrame(draw)}draw();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.14});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.querySelectorAll('.card').forEach(card=>{card.addEventListener('pointermove',e=>{if(reduced)return;const r=card.getBoundingClientRect(),rx=((e.clientY-r.top)/r.height-.5)*-8,ry=((e.clientX-r.left)/r.width-.5)*10;card.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
-</script></body></html>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Clock + year ---------- */
+  var clock = document.getElementById("clock");
+  function tickClock(){
+    try{
+      var t = new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Dhaka",hour12:false});
+      clock.textContent = "KHULNA " + t;
+    }catch(e){ clock.textContent = "KHULNA, BD"; }
+  }
+  tickClock(); setInterval(tickClock, 1000);
+  var y = new Date().getFullYear();
+  document.getElementById("year").textContent = y;
+  document.getElementById("year2").textContent = y;
+
+  /* ---------- Project index ---------- */
+  var PROJECTS = [
+    {no:"01", title:"RUPOSHA TEXTILES", type:"E-COMMERCE", year:"2026",
+     body:"A Khulna clothing shop rebuilt as a price-first catalogue. Product, price and order button visible without scrolling; orders land directly in WhatsApp. Demo project — replace with real work.",
+     meta:"ROLE: DESIGN + BUILD · STACK: HTML / CSS / JS · RESULT: +38% ORDERS (DEMO)"},
+    {no:"02", title:"SONADANGA CLINIC", type:"BOOKING SYSTEM", year:"2025",
+     body:"Serial booking for a busy chamber: pick a date, pick a slot, get a token. Built for elderly patients first — huge tap targets, three taps total. Demo project.",
+     meta:"ROLE: PRODUCT + BUILD · STACK: PWA · RESULT: QUEUE TIME HALVED (DEMO)"},
+    {no:"03", title:"KHULNA FOOD INDEX", type:"DIRECTORY", year:"2025",
+     body:"A brutalist index of 120 local restaurants. No photos, no stars — name, area, price band, phone. Loads in under a second on 3G. Demo project.",
+     meta:"ROLE: DESIGN + BUILD · STACK: STATIC SITE · RESULT: 40K VISITS/MO (DEMO)"},
+    {no:"04", title:"DELTA LOGISTICS", type:"DASHBOARD", year:"2024",
+     body:"Dispatch dashboard for a river-freight operator. Dense tables, strict grid, status readable from across the room on a wall TV. Demo project.",
+     meta:"ROLE: INTERFACE · STACK: WEB APP · RESULT: 6 HRS/WK SAVED (DEMO)"},
+    {no:"05", title:"STUDIO NOIR", type:"PORTFOLIO", year:"2024",
+     body:"Photography portfolio reduced to an index: number, title, year. The work carries the page; the interface refuses to compete with it. Demo project.",
+     meta:"ROLE: DESIGN + BUILD · STACK: HTML / CSS / JS · RESULT: 3 CLIENTS VIA SITE (DEMO)"},
+    {no:"06", title:"BAGERHAT TOURS", type:"LANDING PAGE", year:"2023",
+     body:"One-page tour booking for Sundarbans trips. Departure dates as a poster table, price in 72px type, one red button. Demo project.",
+     meta:"ROLE: DESIGN + BUILD · STACK: LANDING PAGE · RESULT: SOLD OUT SEASON (DEMO)"}
+  ];
+  var list = document.getElementById("projList");
+  var pdTitle = document.getElementById("pdTitle");
+  var pdBody = document.getElementById("pdBody");
+  var pdMeta = document.getElementById("pdMeta");
+  var rows = [];
+  function select(i){
+    rows.forEach(function(r, j){
+      r.classList.toggle("active", i === j);
+      r.setAttribute("aria-pressed", i === j ? "true" : "false");
+    });
+    var p = PROJECTS[i];
+    pdTitle.textContent = p.no + " — " + p.title;
+    pdBody.textContent = p.body;
+    pdMeta.textContent = p.meta;
+  }
+  PROJECTS.forEach(function(p, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "proj-row";
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", "Project " + p.no + ": " + p.title + ", " + p.type + ", " + p.year);
+    b.innerHTML = "<span class='no'>" + p.no + "</span><span class='title'>" + p.title +
+                  "</span><span class='type'>" + p.type + "</span><span class='year'>" + p.year + "</span>";
+    b.addEventListener("click", function(){ select(i); });
+    list.appendChild(b); rows.push(b);
+  });
+  select(0);
+
+  /* ---------- Real-time 3D brutalist blocks (canvas projection) ---------- */
+  var canvas = document.getElementById("blocks3d");
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, dpr = 1;
+
+  // Box definitions: centre, half-size, base colour [r,g,b], spin speeds, phase.
+  var BOXES = [
+    {c:[-1.55, 0.15, 0],    s:[0.85,0.85,0.85], col:[10,10,10],    sy:0.55, sx:0.32, ph:0.0},
+    {c:[ 0.15,-0.35, 0.4],  s:[0.62,1.15,0.62], col:[225,6,0],     sy:-0.42,sx:0.24, ph:1.7},
+    {c:[ 1.55, 0.45,-0.2],  s:[0.72,0.72,0.72], col:[245,245,245], sy:0.68, sx:-0.38,ph:3.1},
+    {c:[ 0.95,-1.05, 0.7],  s:[0.45,0.45,0.45], col:[10,10,10],    sy:-0.8, sx:0.5,  ph:4.4},
+    {c:[-0.95,-1.15, 0.6],  s:[0.5,0.34,0.5],   col:[225,6,0],     sy:0.9,  sx:-0.45,ph:2.6}
+  ];
+  var FACES = [[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]];
+  var NORMS = [[0,0,-1],[0,0,1],[-1,0,0],[1,0,0],[0,1,0],[0,-1,0]];
+
+  function verts(b){
+    var s = b.s, v = [];
+    for (var i = 0; i < 8; i++)
+      v.push([(i&1? s[0]:-s[0]), (i&2? s[1]:-s[1]), (i&4? s[2]:-s[2])]);
+    return v;
+  }
+  function rot(p, ax, ay){
+    var x=p[0], y=p[1], z=p[2], c, s, t;
+    c=Math.cos(ay); s=Math.sin(ay); t=x*c+z*s; z=-x*s+z*c; x=t;      // Y
+    c=Math.cos(ax); s=Math.sin(ax); t=y*c-z*s; z=y*s+z*c; y=t;       // X
+    return [x,y,z];
+  }
+  function shade(col, f){
+    // Stark quantised light: 4 flat steps only. No gloss, no gradient.
+    var step = f > 0.72 ? 1 : f > 0.45 ? 0.72 : f > 0.2 ? 0.45 : 0.26;
+    return "rgb(" + Math.round(col[0]*step) + "," + Math.round(col[1]*step) + "," + Math.round(col[2]*step) + ")";
+  }
+
+  function resize(){
+    var r = canvas.parentElement.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);       // DPR capped at 2
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    if (reduced) draw(2.4);
+  }
+
+  function draw(time){
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    var scale = Math.min(W, H) * 0.30;
+    var cx = W/2, cy = H/2;
+    var camZ = 7.5;
+    var light = norm3([-0.45, 0.75, 0.65]);
+    var polys = [];
+
+    BOXES.forEach(function(b){
+      var ay = time * b.sy + b.ph;
+      var ax = Math.sin(time * b.sx + b.ph) * 0.7 + 0.35;
+      var bob = Math.sin(time * 0.9 + b.ph) * 0.08;
+      var vs = verts(b).map(function(p){
+        var q = rot(p, ax, ay);
+        return [q[0]+b.c[0], q[1]+b.c[1]+bob, q[2]+b.c[2]];
+      });
+      FACES.forEach(function(f, fi){
+        var n = rot(NORMS[fi], ax, ay);
+        var pts = f.map(function(i){
+          var p = vs[i], k = camZ / (camZ - p[2]);
+          return [cx + p[0]*scale*k, cy - p[1]*scale*k];
+        });
+        var depth = f.reduce(function(a,i){ return a + vs[i][2]; }, 0) / 4;
+        var lit = Math.max(0, n[0]*light[0] + n[1]*light[1] + n[2]*light[2]);
+        polys.push({pts:pts, depth:depth, fill:shade(b.col, 0.18 + lit*0.82)});
+      });
+    });
+    polys.sort(function(a,b){ return a.depth - b.depth; });
+
+    // Hard offset shadow pass (single flat black, no blur — brutalist).
+    var off = Math.max(10, scale * 0.09);
+    ctx.fillStyle = "rgba(10,10,10,0.92)";
+    polys.forEach(function(p){ path(p.pts, off, off); ctx.fill(); });
+    // Main flat-shaded faces with hard black edges.
+    polys.forEach(function(p){
+      path(p.pts, 0, 0);
+      ctx.fillStyle = p.fill; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = "#0a0a0a"; ctx.lineJoin = "miter"; ctx.stroke();
+    });
+    // Ground rule.
+    ctx.fillStyle = "#0a0a0a";
+    ctx.fillRect(0, H - 3, W, 3);
+  }
+  function path(pts, ox, oy){
+    ctx.beginPath();
+    pts.forEach(function(p, i){ i ? ctx.lineTo(p[0]+ox, p[1]+oy) : ctx.moveTo(p[0]+ox, p[1]+oy); });
+    ctx.closePath();
+  }
+  function norm3(v){
+    var l = Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]) || 1;
+    return [v[0]/l, v[1]/l, v[2]/l];
+  }
+
+  var running = true, raf = null, start = performance.now();
+  function loop(now){
+    if (!running) return;
+    draw((now - start) / 1000);
+    raf = requestAnimationFrame(loop);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  if (reduced){
+    draw(2.4); // static frame, no animation
+  } else {
+    raf = requestAnimationFrame(loop);
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if (e.isIntersecting && !running){ running = true; raf = requestAnimationFrame(loop); }
+          else if (!e.isIntersecting){ running = false; if (raf) cancelAnimationFrame(raf); }
+        });
+      }).observe(canvas);
+    }
+  }
+})();
+</script>
+</body>
+</html>
