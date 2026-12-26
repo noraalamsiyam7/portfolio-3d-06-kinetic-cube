@@ -491,5 +491,35 @@ footer a:hover{background:var(--black);color:#fff}
   }
 })();
 </script>
+
+<!-- WOW-SIGNATURE-06 scroll-velocity-tumble + index-glitch-invert -->
+<style>html,body{overflow-x:clip}.wow-glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:60;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}@media(pointer:coarse){.wow-glow{display:none}}@keyframes wowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.wow-in{animation:wowIn .7s cubic-bezier(.2,.8,.2,1) both}.wow-in2{animation-delay:.12s}.wow-in3{animation-delay:.24s}@media(prefers-reduced-motion:reduce){.wow-in{animation:none}.wow-glow{display:none}}#blocks3d{will-change:transform}.proj-row.wow-glitch{animation:wowGlitch .45s steps(2,end) both}
+@keyframes wowGlitch{0%{filter:invert(1);transform:translateX(-5px)}25%{transform:translateX(5px) skewX(-4deg);text-shadow:3px 0 #e10600,-3px 0 #0a0a0a}50%{filter:invert(1);transform:translateX(-3px)}75%{transform:translateX(3px) skewX(3deg)}100%{filter:none;transform:none}}
+.wow-blocktrail{position:fixed;width:14px;height:14px;background:#e10600;pointer-events:none;z-index:60}
+@media(pointer:coarse){.wow-blocktrail{display:none}}
+@media(prefers-reduced-motion:reduce){.proj-row.wow-glitch{animation:none}}</style>
+<script>(function(){'use strict';var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+function glow(c){if(RM||!FINE)return;var g=document.createElement('div');g.className='wow-glow';g.style.background='radial-gradient(circle,'+c+' 0%,transparent 65%)';document.body.appendChild(g);addEventListener('pointermove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';g.style.opacity='1'},{passive:true});}
+function magnetic(sel){if(RM||!FINE)return;document.querySelectorAll(sel).forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*10+'px,'+((e.clientY-r.top)/r.height-.5)*8+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});}
+function entrance(sel){document.querySelectorAll(sel).forEach(function(el,i){el.classList.add('wow-in');if(i===1)el.classList.add('wow-in2');if(i>1)el.classList.add('wow-in3')});}
+entrance('.hero h1,.hero-meta');
+var cv=document.getElementById('blocks3d'),vel=0,lastY=scrollY,raf=0,rot=0;
+function tick(){vel*=.90;rot+=vel*.012;if(cv&&!RM)cv.style.transform='rotate('+Math.max(-3,Math.min(3,rot))+'deg) skewX('+Math.max(-5,Math.min(5,vel*.05))+'deg) translateY('+Math.max(-8,Math.min(8,vel*.12))+'px)';
+if(Math.abs(vel)>.08&&!document.hidden)raf=requestAnimationFrame(tick);else if(cv)cv.style.transform='';}
+addEventListener('scroll',function(){var y=scrollY;vel+=(y-lastY);lastY=y;if(!RM){cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf)});
+var list=document.getElementById('projList');
+function glitch(el){if(RM||!el)return;el.classList.remove('wow-glitch');void el.offsetWidth;el.classList.add('wow-glitch');
+setTimeout(function(){el.classList.remove('wow-glitch')},500);}
+if(list){list.addEventListener('pointerover',function(e){glitch(e.target.closest('.proj-row'))});
+list.addEventListener('click',function(e){glitch(e.target.closest('.proj-row'))});
+list.addEventListener('focusin',function(e){glitch(e.target.closest('.proj-row'))});}
+if(FINE&&!RM){var n=0;addEventListener('pointermove',function(e){if(++n%4)return;
+var b=document.createElement('div');b.className='wow-blocktrail';b.style.left=(e.clientX-7)+'px';b.style.top=(e.clientY-7)+'px';
+if(n%8===0)b.style.background='#0a0a0a';document.body.appendChild(b);
+b.animate([{opacity:1,transform:'rotate(0)'},{opacity:0,transform:'rotate(90deg) translateY(16px)'}],{duration:420,easing:'steps(4,end)'}).onfinish=function(){b.remove()};},{passive:true});
+document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointermove',function(){b.style.transform='translate(4px,-4px)';b.style.boxShadow='-4px 4px 0 #e10600'});
+b.addEventListener('pointerleave',function(){b.style.transform='';b.style.boxShadow=''})});}
+})();</script>
 </body>
 </html>

@@ -45,3 +45,6 @@
 - [ ] Real WhatsApp number (search `8801000000000`) and email (`hello@example.com`).
 - [ ] Manifesto/rules wording in the owner's own voice.
 - [ ] Remove DEMO bar/disclaimer only after all sample data is replaced.
+
+## Signature wow moment (masterpiece pass)
+Scroll velocity tumbles the whole brutalist block stage (rotate/skew/translate with physics decay). Hover/tap/focus any index row: hard glitch-invert with red/black channel split. Square block cursor trail + stepped hard-shadow buttons on desktop; reduced-motion disables tumble/glitch/trail.
